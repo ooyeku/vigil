@@ -530,7 +530,7 @@ fn runWorkerPool(allocator: std.mem.Allocator) !void {
     });
 }
 
-var collector_counts = [_]u32{0} ** 3;
+var collector_counts: [3]u32 = @splat(0);
 
 fn collectDeadLetter(_: vigil.telemetry.Event) void {
     collector_counts[0] += 1;
@@ -546,7 +546,7 @@ fn collectDiscard(_: vigil.telemetry.Event) void {
 /// scrape-style report, the shape you would export to a metrics endpoint.
 fn runMetricsCollector(allocator: std.mem.Allocator) !void {
     std.debug.print("\n--- metrics collector: counters from telemetry ---\n", .{});
-    collector_counts = [_]u32{0} ** 3;
+    collector_counts = @splat(0);
 
     var rt = try vigil.runtime(allocator, .{});
     defer rt.deinit();

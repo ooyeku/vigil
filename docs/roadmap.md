@@ -48,6 +48,7 @@ Current status:
   nine production examples, and the 2.x migration guide. The roadmap is
   complete: Vigil is a high-performance, observable, fault-tolerant
   production runtime for resilient Zig services.
+- v3.1.0 moves the toolchain to Zig 0.17.1 with no public API changes.
 
 ## Product Direction
 

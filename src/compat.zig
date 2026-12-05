@@ -1,12 +1,12 @@
-//! Zig 0.16 compatibility layer.
+//! Standard library compatibility layer (Zig 0.16+).
 //!
 //! Zig 0.16 moved the synchronous threading primitives (`Mutex`, `Condition`,
 //! `ResetEvent`, etc.) off of `std.Thread` and into `std.Io`, where the new
 //! variants require an `Io` instance on every `lock`/`unlock` call.
 //!
 //! This module exposes a thin `Mutex` that wraps `std.Io.Mutex` and drives it
-//! with `std.Io.Threaded.mutexLock`/`mutexUnlock`, which go straight to the
-//! futex and bypass the VTable. Semantics match the old `std.Thread.Mutex`.
+//! with `std.Io.Threaded.mutexLockUncancelable`/`mutexUnlock`, which go
+//! straight to the futex and bypass the VTable. Semantics match the old `std.Thread.Mutex`.
 
 const std = @import("std");
 
@@ -18,7 +18,7 @@ pub const Mutex = struct {
     inner: std.Io.Mutex = .init,
 
     pub fn lock(self: *Mutex) void {
-        std.Io.Threaded.mutexLock(&self.inner);
+        std.Io.Threaded.mutexLockUncancelable(&self.inner);
     }
 
     pub fn unlock(self: *Mutex) void {
@@ -84,7 +84,7 @@ pub const futex = struct {
                 while (true) {
                     const status = std.c.__ulock_wake(flags, &ptr.raw, 0);
                     if (status >= 0) return;
-                    switch (@as(std.c.E, @enumFromInt(-status))) {
+                    switch (@as(std.c.E, @fromBackingInt(@intCast(-status)))) {
                         .INTR, .CANCELED => continue,
                         else => return,
                     }

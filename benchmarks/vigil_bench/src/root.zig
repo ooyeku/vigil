@@ -49,7 +49,7 @@ test "v2.1 benchmark harness exposes all measurement rows" {
     try std.testing.expect(@hasDecl(bench, "benchRegistryLookup"));
     try std.testing.expect(@hasDecl(bench, "benchRegistryRegister"));
     try std.testing.expect(@hasDecl(bench, "benchTelemetry"));
-    try std.testing.expect(@hasDecl(bench, "benchTimerScheduling"));
+    try std.testing.expect(@hasDecl(bench, "benchTimerService"));
     try std.testing.expect(@hasDecl(bench, "benchProcessGroupRoute"));
     try std.testing.expect(@hasDecl(bench, "benchProcessGroupBroadcast"));
     try std.testing.expect(@hasDecl(bench, "benchPubSub"));
@@ -66,7 +66,7 @@ test "v2.1 benchmark rows run at smoke scale" {
         try bench.benchRegistryLookup(allocator, iterations),
         try bench.benchRegistryRegister(allocator, iterations),
         try bench.benchTelemetry(allocator, iterations),
-        try bench.benchTimerScheduling(allocator, iterations),
+        try bench.benchTimerService(allocator, iterations),
         try bench.benchProcessGroupRoute(allocator, iterations),
         try bench.benchProcessGroupBroadcast(allocator, iterations),
         try bench.benchPubSub(allocator, iterations),

@@ -2,7 +2,7 @@
     .name = .vigilant_server,
     .version = "0.0.0",
     .fingerprint = 0xf1e7b4a987acb642,
-    .minimum_zig_version = "0.16.0",
+    .minimum_zig_version = "0.17.1",
     .dependencies = .{
         .vigil = .{
             .path = "../..",
