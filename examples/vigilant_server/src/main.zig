@@ -339,15 +339,8 @@ pub fn main() !void {
 }
 
 test "vigilant server state is wired to a v2 runtime" {
-    const fields = std.meta.fields(ServerState);
     comptime {
-        var found_runtime = false;
-        for (fields) |field| {
-            if (std.mem.eql(u8, field.name, "runtime")) {
-                found_runtime = field.type == *vigil.Runtime;
-            }
-        }
-        if (!found_runtime) {
+        if (!@hasField(ServerState, "runtime") or @FieldType(ServerState, "runtime") != *vigil.Runtime) {
             @compileError("ServerState must carry an owned v2 vigil.Runtime");
         }
     }

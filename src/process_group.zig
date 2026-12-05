@@ -391,8 +391,8 @@ test "ProcessGroup rejects duplicate ids and normalizes routing after removal" {
     try group.roundRobin("after-removal");
     try std.testing.expectEqual(@as(usize, 2), first.mailbox.queuedCount());
 
-    const long_key = "a" ** 128;
-    try group.route("wrapped-hash", long_key);
+    const long_key: [128]u8 = @splat('a');
+    try group.route("wrapped-hash", &long_key);
     try std.testing.expectEqual(@as(usize, 3), first.mailbox.queuedCount());
 }
 

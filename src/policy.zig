@@ -792,7 +792,7 @@ test "Bulkhead run wraps an operation with a permit" {
     try std.testing.expectEqual(@as(u32, 2), dependency.calls);
 }
 
-var policy_event_counts = [_]u32{0} ** 5;
+var policy_event_counts: [5]u32 = @splat(0);
 
 fn recordPolicyEvent(event: telemetry.Event) void {
     const index: usize = switch (event.event_type) {
@@ -807,7 +807,7 @@ fn recordPolicyEvent(event: telemetry.Event) void {
 }
 
 test "execute emits policy telemetry for retries, failures, and fallbacks" {
-    policy_event_counts = [_]u32{0} ** 5;
+    policy_event_counts = @splat(0);
     var emitter = telemetry.TelemetryEmitter.init(std.testing.allocator);
     defer emitter.deinit();
     inline for (.{ .policy_retry, .policy_timeout, .policy_fallback, .policy_circuit_open, .policy_failure }) |event_type| {

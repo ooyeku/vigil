@@ -1,4 +1,4 @@
-# Vigil API Reference v3.0.0
+# Vigil API Reference v3.1.0
 
 Task-oriented guides:
 

@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.0] - 2026-12-05
+
+### Changed
+- **Zig 0.17.1 toolchain**: Minimum required Zig version raised from `0.16.0` to `0.17.1` for the library, examples, benchmark harness, and soak harness. Stay on vigil 3.0.x for Zig 0.16. The public API is unchanged.
+- **`compat.Mutex.lock` is uncancelable**: `std.Io.Threaded.mutexLock` now returns `error.Canceled`; the shim calls `mutexLockUncancelable` so lock semantics match the previous release.
+- **Build scripts**: `build.zig` reads the package version via `@import("build.zig.zon")` instead of the removed `Build.build_root` handle, and the example, benchmark, and soak packages forward run arguments with `Run.addPassthruArgs()` in place of the removed `Build.args`.
+- **Language updates**: Array repetition (`**`) replaced with `@splat`, `@enumFromInt`/`@intFromEnum` replaced with `@fromBackingInt`/`@backingInt`, and `std.meta.fields` replaced with `@hasField`/`@FieldType`.
+
+### Fixed
+- **Benchmark harness tests**: The smoke test referenced `benchTimerScheduling`, which was renamed to `benchTimerService`; `zig build test` in `benchmarks/vigil_bench` passes again.
+
 ## [3.0.1] - 2026-07-19
 
 ### Fixed

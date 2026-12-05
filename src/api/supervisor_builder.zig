@@ -138,7 +138,7 @@ pub const SupervisorBuilder = struct {
         try self.supervisor.?.addChild(.{
             .id = id_copy,
             .start_fn = start_fn,
-            .restart_type = @enumFromInt(@intFromEnum(options.restart_type)),
+            .restart_type = @fromBackingInt(@intCast(@backingInt(options.restart_type))),
             .shutdown_timeout_ms = options.shutdown_timeout_ms,
             .priority = options.priority,
             .max_memory_bytes = options.max_memory_bytes,

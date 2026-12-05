@@ -5,7 +5,7 @@ A process supervision and inter-process communication library for Zig, designed 
 ## Installation
 
 ```bash
-zig fetch --save "git+https://github.com/ooyeku/vigil"
+zig fetch --save "git+https://github.com/ooyeku/vigil#v3.1.0"
 ```
 
 Add as a dependency in your `build.zig`:
@@ -274,7 +274,7 @@ cd benchmarks/vigil_bench
 zig build run -Doptimize=ReleaseSafe -- --iterations 10000
 ```
 
-The v2.1 benchmark harness reports throughput, average latency, and observed allocator calls per operation for inbox send/receive, registry lookup/register, telemetry emission, timer scheduling, process-group routing/broadcast, pub/sub fanout, request/reply correlation, and concurrent inbox contention. See [benchmarks/vigil_bench](benchmarks/vigil_bench) for the current baseline.
+The benchmark harness reports throughput, average latency, and observed allocator calls per operation for inbox send/receive, registry lookup/register, telemetry emission, timer scheduling, process-group routing/broadcast, pub/sub fanout, request/reply correlation, and concurrent inbox contention. See [benchmarks/vigil_bench](benchmarks/vigil_bench) for the current baseline.
 
 ## Documentation
 
@@ -295,13 +295,12 @@ owned brokers and runtimes.
 zig build test
 ```
 
-The default test step runs the current API suite and then the reduced legacy
-compatibility suite. Use `zig build test-root` or `zig build test-legacy` to run
-either suite independently.
+The examples, benchmark harness, and soak harness are standalone packages with
+their own `zig build test` steps; run them from their directories.
 
 ## Requirements
 
-- Zig 0.16.x
+- Zig 0.17.1 or later (vigil 3.0.x supports Zig 0.16.x)
 - Core runtime support for Zig's native thread targets
 - Distributed TCP registry and networking examples currently use the bundled POSIX socket compatibility layer
 
